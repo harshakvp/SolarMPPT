@@ -29,7 +29,7 @@ The project models a PV array connected to a DC load through a controlled boost 
 ## Simulink Model
 
 <p align="center">
-  <img src="docs/images/model.png" alt="Complete Solar MPPT Simulink model" width="900">
+  <img src="https://github.com/harshakvp/SolarMPPT/blob/20850cb9f3dfd390e0f00f84c765e097814ac932/Figures/model.png" width="900">
 </p>
 
 <p align="center"><em>Fig. 1. Complete MATLAB/Simulink model of the P&O MPPT-based solar PV system.</em></p>
@@ -39,7 +39,7 @@ The project models a PV array connected to a DC load through a controlled boost 
 ## System Flowchart
 
 <p align="center">
-  <img src="docs/images/system_flowchart.png" alt="System-level flowchart of the P&O MPPT solar PV system" width="900">
+  <img src="https://github.com/harshakvp/SolarMPPT/blob/20850cb9f3dfd390e0f00f84c765e097814ac932/Figures/system_flowchart.png" width="900">
 </p>
 
 <p align="center"><em>Fig. 2. System-level flowchart showing the PV power path and MPPT-based converter control path.</em></p>
@@ -164,7 +164,7 @@ where:
 ### PV Voltage, Current and Power
 
 <p align="center">
-  <img src="docs/images/pv_waveforms.png" alt="PV voltage, current and power waveforms" width="900">
+  <img src="https://github.com/harshakvp/SolarMPPT/blob/20850cb9f3dfd390e0f00f84c765e097814ac932/Figures/pv_waveforms.png" width="900">
 </p>
 
 <p align="center"><em>Fig. 3. Simulated PV array voltage, current and power waveforms.</em></p>
@@ -172,7 +172,7 @@ where:
 ### Converter Output Voltage, Current and Power
 
 <p align="center">
-  <img src="docs/images/output_waveforms.png" alt="Boost converter output voltage, current and power waveforms" width="900">
+  <img src="https://github.com/harshakvp/SolarMPPT/blob/20850cb9f3dfd390e0f00f84c765e097814ac932/Figures/output_waveforms.png" width="900">
 </p>
 
 <p align="center"><em>Fig. 4. Simulated boost-converter output voltage, current and power waveforms.</em></p>
