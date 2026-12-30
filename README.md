@@ -1,51 +1,43 @@
-# Solar PV System with P&O-Based MPPT and DC–DC Boost Converter
+# SolarMPPT
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Simulation-MATLAB%20%7C%20Simulink-orange?style=flat-square" alt="MATLAB and Simulink">
-  <img src="https://img.shields.io/badge/MPPT-Perturb%20%26%20Observe-blue?style=flat-square" alt="Perturb and Observe MPPT">
-  <img src="https://img.shields.io/badge/Converter-DC--DC%20Boost-green?style=flat-square" alt="DC–DC boost converter">
-  <img src="https://img.shields.io/badge/Domain-Power%20Electronics-informational?style=flat-square" alt="Power electronics">
-</p>
 
-A MATLAB/Simulink simulation of a photovoltaic (PV) system using a **Perturb and Observe (P&O) maximum power point tracking controller** and a **PWM-controlled DC–DC boost converter**. The P&O algorithm updates the PV voltage reference, while a PI controller and PWM generator regulate the converter switch to transfer power to a DC load.
+
+
+\
+
+
+### Perturb and Observe (P&O) MPPT-Based Solar PV System Using a DC–DC Boost Converter
+
+A MATLAB/Simulink-based solar photovoltaic system implementing a **Perturb and Observe (P&O) Maximum Power Point Tracking algorithm** with a closed-loop PI-controlled DC–DC boost converter. The system tracks the PV array's maximum power point by adjusting its voltage reference and regulates the converter through PWM switching.
 
 ---
 
 ## Simulation Model
 
-<p align="center">
-  <img src="docs/images/model.png" alt="Complete Solar MPPT Simulink model" width="900">
-</p>
+\<p align="center">   \<img src="docs/images/model.png" alt="Solar MPPT Simulink Model" width="900"> \</p>
 
 *Fig. 1. Complete MATLAB/Simulink model of the P&O MPPT-based solar PV system.*
 
 ---
 
-## Overview
+## Features
 
-The electrical power produced by a PV array depends on solar irradiance, temperature and its operating point. Since the PV array has a nonlinear voltage–current characteristic, it must be operated near its **maximum power point (MPP)** to extract the available power effectively.
-
-This project implements the P&O algorithm to track the MPP. The generated PV voltage reference is compared with the measured PV voltage; a PI controller processes the error and a PWM generator provides the switching signal for the boost converter.
-
-### Key Features
-
-- SunPower SPR-445J-WHT-D PV module model.
-- P&O-based maximum power point tracking.
-- PI-based PV voltage regulation.
-- PWM-controlled DC–DC boost converter.
+- Solar PV array modelling using MATLAB/Simulink.
+- Perturb and Observe (P&O) MPPT algorithm.
+- Closed-loop PV voltage regulation using a PI controller.
+- PWM-based boost converter switching.
+- DC voltage step-up conversion.
 - PV-side voltage, current and power monitoring.
-- Converter-output voltage, current and power monitoring.
-- MATLAB Live Script for boost-converter design calculations.
+- Converter output voltage, current and power monitoring.
+- Parametric boost converter design calculations.
 
 ---
 
 ## System Flowchart
 
-<p align="center">
-  <img src="docs/images/system_flowchart.png" alt="System-level flowchart of the P&O MPPT solar PV system" width="900">
-</p>
+\<p align="center">   \<img src="docs/images/system_flowchart.png" alt="System-level flowchart of the P&O MPPT solar PV system" width="850"> \</p>
 
-*Fig. 2. System-level flowchart showing the PV power path and the MPPT-based converter control path.*
+*Fig. 2. System-level flowchart illustrating the PV power path and MPPT-based converter control path.*
 
 ---
 
@@ -53,102 +45,122 @@ This project implements the P&O algorithm to track the MPP. The generated PV vol
 
 The PV array voltage and current are measured and used to calculate instantaneous PV power:
 
-\[
-P_{PV}(k)=V_{PV}(k)\,I_{PV}(k)
-\]
+$$
+P\_{PV}(k) = V\_{PV}(k) \times I\_{PV}(k)
+$$
 
 The P&O controller compares the present measurements with the previous sample:
 
-\[
-\Delta P=P_{PV}(k)-P_{PV}(k-1)
-\]
+$$
+\Delta P = P\_{PV}(k) - P\_{PV}(k-1)
+$$
 
-\[
-\Delta V=V_{PV}(k)-V_{PV}(k-1)
-\]
+$$
+\Delta V = V\_{PV}(k) - V\_{PV}(k-1)
+$$
 
-Based on the signs of \(\Delta P\) and \(\Delta V\), the algorithm decides whether to increase or decrease the PV voltage reference. This iterative perturbation moves the operating point towards the MPP. The updated reference is compared with the measured PV voltage, and the PI controller generates the control signal for the PWM block. The PWM pulses drive the boost-converter switch.
+Based on the signs of $\Delta P$ and $\Delta V$, the algorithm determines whether to increase or decrease the PV voltage reference.
 
-The boost converter raises the PV-side DC voltage to the required output level and supplies the connected DC load. Output voltage, current and power are monitored independently.
+The updated reference is compared with the measured PV voltage. A PI controller processes the voltage error and generates the control signal for the PWM generator. The PWM pulses control the switching operation of the boost converter.
 
----
-
-## System Parameters
-
-### PV Array and Simulation Settings
-
-| Parameter | Value |
-|---|---:|
-| PV module | SunPower SPR-445J-WHT-D |
-| Module maximum power, \(P_m\) | 444.86 W |
-| Module voltage at MPP, \(V_m\) | 76.7 V |
-| Module current at MPP, \(I_m\) | 5.8 A |
-| Modules connected in series, \(N_s\) | 5 |
-| Parallel strings, \(N_p\) | 1,349 |
-| Irradiance | 1,000 W/m² |
-| Temperature | 25 °C |
-| Nominal array MPP voltage from module data | 383.5 V |
-| P&O perturbation signal | 0.01 |
-| PV voltage-reference limits | 350–400 V |
-| PI proportional gain, \(K_p\) | 0 |
-| PI integral gain, \(K_i\) | 0.1428736 |
-| Simulation stop time | 5 s |
-
-### Boost Converter Design Specifications
-
-| Parameter | Value |
-|---|---:|
-| Design input voltage, \(V_{in}\) | 383.5 V |
-| Target output voltage, \(V_{out}\) | 600 V |
-| Design output power, \(P\) | 3,001,000 W |
-| Switching frequency, \(f_s\) | 10 kHz |
-| Assumed output-voltage ripple | 1% |
-| Calculated duty ratio, \(D\) | 0.36083 (36.08%) |
-| Calculated output current, \(I_{out}\) | 5,001.67 A |
-| Calculated load resistance, \(R_{load}\) | 0.11996 Ω |
-| Calculated inductor-current ripple, \(\Delta I_L\) | 78.25 A |
-| Calculated inductance, \(L\) | 176.84 µH |
-| Calculated capacitance, \(C\) | 30.079 mF |
-
-*The values above are taken from the supplied model settings and `BoostConverterDesign.mlx`. The 3.001 MW value is a simulation design input, not a measured or hardware-validated rating. The configured PV module data give approximately 3.00058 MW at the module MPP for 5 series modules and 1,349 parallel strings; the converter script uses 3.001 MW as its design power.*
+The boost converter steps up the PV-side DC voltage and supplies the connected DC load. Output voltage, current and power are monitored independently.
 
 ---
 
-## Boost Converter Design Equations
+## System Specifications
 
-For an ideal boost converter operating in continuous-conduction mode, the voltage conversion ratio is:
+### PV Array Parameters
 
-\[
-V_{out}=\frac{V_{in}}{1-D}
-\qquad\Rightarrow\qquad
-D=1-\frac{V_{in}}{V_{out}}
-\]
+| Parameter                       |                   Value |
+| :------------------------------ | ----------------------: |
+| PV Module                       | SunPower SPR-445J-WHT-D |
+| Modules in Series               |                       5 |
+| Parallel Strings                |                   1,349 |
+| Solar Irradiance                |              1,000 W/m² |
+| Operating Temperature           |                   25 °C |
+| Module Voltage at MPP           |                  76.7 V |
+| Module Current at MPP           |                   5.8 A |
+| Calculated Array Voltage at MPP |                 383.5 V |
 
-The output current and equivalent load resistance are:
+### Boost Converter Parameters
 
-\[
-I_{out}=\frac{P}{V_{out}}
-\qquad
-R_{load}=\frac{V_{out}^{2}}{P}
-\]
+| Parameter                   |       Value |
+| :-------------------------- | ----------: |
+| Input Voltage               |     383.5 V |
+| Target Output Voltage       |       600 V |
+| Design Output Power         | 3,001,000 W |
+| Switching Frequency         |      10 kHz |
+| Duty Cycle                  |     0.36083 |
+| Inductance                  |   176.84 µH |
+| Output Capacitance          |   30.079 mF |
+| P&O Perturbation Step       |        0.01 |
+| PV Voltage Reference Limits |   350–400 V |
+| Simulation Time             |         5 s |
 
-The design script specifies the inductor-current ripple as:
+*Note: Values represent the configured simulation and design calculations, not experimentally validated hardware ratings or measured performance.*
 
-\[
-\Delta I_L=0.01\,I_{out}\left(\frac{V_{out}}{V_{in}}\right)
-\]
+---
 
-The inductance and output capacitance are calculated using:
+## Boost Converter Design
 
-\[
-L=\frac{V_{in}(V_{out}-V_{in})}{\Delta I_L\,f_s\,V_{out}}
-\]
+The boost converter is designed using the following ideal continuous-conduction-mode relationships.
 
-\[
-C=\frac{I_{out}D}{f_s\,\Delta V_{out}}
-\]
+**Voltage Gain**
 
-where \(D\) is the duty ratio, \(f_s\) is the switching frequency and \(\Delta V_{out}\) is the permitted output-voltage ripple.
+$$
+V\_{out} = \frac{V\_{in}}{1-D}
+$$
+
+**Duty Cycle**
+
+$$
+D = 1-\frac{V\_{in}}{V\_{out}}
+$$
+
+**Output Current**
+
+$$
+I\_{out} = \frac{P\_{out}}{V\_{out}}
+$$
+
+**Equivalent Load Resistance**
+
+$$
+R\_{load} = \frac{V\_{out}^{2}}{P\_{out}}
+$$
+
+**Inductor Design**
+
+$$
+\Delta I_L = 0.01 I\_{out}
+\left(\frac{V\_{out}}{V\_{in}}\right)
+$$
+
+$$
+L = \frac{V\_{in}(V\_{out}-V\_{in})}
+{\Delta I_L f_s V\_{out}}
+$$
+
+**Output Capacitor Design**
+
+$$
+\Delta V\_{out} = 0.01 V\_{out}
+$$
+
+$$
+C = \frac{I\_{out}D}{f_s\Delta V\_{out}}
+$$
+
+Where:
+
+- $V\_{in}$ – Input voltage
+- $V\_{out}$ – Output voltage
+- $D$ – Duty cycle
+- $f_s$ – Switching frequency
+- $L$ – Boost inductor
+- $C$ – Output capacitance
+- $\Delta I_L$ – Inductor current ripple
+- $\Delta V\_{out}$ – Output voltage ripple
 
 ---
 
@@ -156,33 +168,31 @@ where \(D\) is the duty ratio, \(f_s\) is the switching frequency and \(\Delta V
 
 ### PV Waveforms
 
-<p align="center">
-  <img src="docs/images/pv_waveforms.png" alt="PV voltage, current and power waveforms" width="900">
-</p>
+\<p align="center">   \<img src="docs/images/pv_waveforms.png" alt="PV Voltage, Current and Power Waveforms" width="850"> \</p>
 
-*Fig. 3. Simulated PV voltage, current and power waveforms.*
+*Fig. 3. Simulated PV array voltage, current and power waveforms.*
 
-### Converter Output Waveforms
+### Boost Converter Output Waveforms
 
-<p align="center">
-  <img src="docs/images/output_waveforms.png" alt="Boost converter output voltage, current and power waveforms" width="900">
-</p>
+\<p align="center">   \<img src="docs/images/output_waveforms.png" alt="Boost Converter Output Voltage, Current and Power Waveforms" width="850"> \</p>
 
-*Fig. 4. Simulated boost-converter output voltage, current and power waveforms.*
-
-> Replace the image placeholders with exported simulation figures. Add numerical observations such as settling time, steady-state ripple and tracked power only after verifying them from the simulation data.
+*Fig. 4. Simulated boost converter output voltage, current and power waveforms.*
 
 ---
 
 ## Running the Simulation
 
-1. Open MATLAB and set the repository directory as the current working folder.
-2. Run `BoostConverterDesign.mlx` to calculate the boost-converter design variables.
-3. Open `SolarMPPT.slx` in Simulink.
-4. Run the simulation and inspect the PV-side and converter-output scopes.
-5. Export the model screenshot and waveform figures into `docs/images/`.
+1. Open MATLAB and navigate to the project directory.
+2. Execute `BoostConverterDesign.mlx` to initialize the converter design parameters.
+3. Open `SolarMPPT.slx`.
+4. Run the Simulink simulation.
+5. Observe the PV-side and converter output waveforms.
 
-If the model or associated workflow requires `PIControllerTuner.mat`, place the file in the project directory and include it in the repository.
+**Software Requirements:**
+
+- MATLAB
+- Simulink
+- Simscape Electrical (if required by the model)
 
 ---
 
@@ -190,30 +200,34 @@ If the model or associated workflow requires `PIControllerTuner.mat`, place the 
 
 ```text
 SolarMPPT/
+│
 ├── README.md
 ├── .gitignore
-├── .gitattributes
+│
 ├── SolarMPPT.slx
 ├── BoostConverterDesign.mlx
-├── PIControllerTuner.mat       # Include if required by the model
+├── PIControllerTuner.mat
+│
 ├── docs/
 │   └── images/
 │       ├── model.png
 │       ├── system_flowchart.png
 │       ├── pv_waveforms.png
 │       └── output_waveforms.png
-└── results/                    # Optional exported simulation data
+│
+└── results/
 ```
 
 ---
 
-## Future Scope
+## Future Improvements
 
-- Evaluate MPPT performance under changing irradiance and temperature.
-- Tune the P&O perturbation step and PI controller gains.
-- Compare P&O with alternative MPPT algorithms.
-- Quantify tracking efficiency, settling time and steady-state oscillation.
-- Validate the converter design at a practical power level and progress towards hardware implementation.
+- Performance evaluation under varying irradiance and temperature.
+- Optimization of P&O perturbation step size.
+- PI controller tuning and dynamic response improvement.
+- Comparison with Incremental Conductance and other MPPT algorithms.
+- Converter efficiency and ripple analysis.
+- Hardware implementation using a microcontroller-based MPPT controller.
 
 ---
 
@@ -221,8 +235,10 @@ SolarMPPT/
 
 - MATLAB
 - Simulink
-- MATLAB Live Editor
-- Power Electronics and Solar PV Modelling
+- Simscape Electrical
+- Power Electronics
+- Solar Photovoltaic Systems
+- Git and GitHub
 
 ---
 
@@ -230,7 +246,7 @@ SolarMPPT/
 
 ### Harshak V P
 
-Electrical and Electronics Engineering Undergraduate  
+Electrical and Electronics Engineering Undergraduate
 Vellore Institute of Technology (VIT), Vellore
 
 #### Areas of Interest
@@ -247,10 +263,10 @@ Vellore Institute of Technology (VIT), Vellore
 - **GitHub:** [harshakvp](https://github.com/harshakvp)
 - **LinkedIn:** [Harshak V P](https://www.linkedin.com/in/harshakvp/)
 - **Portfolio:** [harshakvp.dev](https://chain-science-5eb.notion.site/HARSHAK-V-P-4f4889ae8ebf4c05a5790637c39213ba)
-- **Email:** [harshakvp.contact@gmail.com](mailto:harshakvp.contact@gmail.com)
+- **Email:** [harshakvp.contact@gmail.com](mailto\:harshakvp.contact@gmail.com)
 
-Feel free to open an issue, suggest improvements, or reach out with questions or feedback regarding this project.
+Feel free to open an issue, suggest improvements, or reach out if you have any questions or feedback regarding this project.
 
 ---
 
-This repository is maintained as part of my learning journey in power electronics, renewable energy systems and simulation-based engineering. Feel free to explore the project and use it as a reference for related solar PV and MPPT studies.
+This repository is maintained as part of my learning journey in power electronics, renewable energy systems, and simulation-based engineering. Feel free to explore the project, review the implementation, and use it as a reference for similar solar PV and MPPT applications.
