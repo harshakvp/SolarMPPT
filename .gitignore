@@ -1,0 +1,24 @@
+# MATLAB / Simulink generated files
+slprj/
+*/slprj/
+codegen/
+*.slxc
+*.asv
+*.m~
+*.autosave
+*.mex*
+
+# MATLAB and Simulink cache / temporary files
+SimulinkCache/
+*.tmp
+*.bak
+
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Logs (uncomment if these are generated and not needed)
+# *.log
